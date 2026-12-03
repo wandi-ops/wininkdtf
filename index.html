@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Toko Online</title>
+<meta name="description" content="Belanja langsung dari toko kami. Pesan online, bayar transfer/QRIS, konfirmasi lewat WhatsApp.">
+<script>window.API_URL = "https://script.google.com/macros/s/AKfycbyKtHoXpSwRh_gFYyhFyA3AG3MZ01fsnvBhUA3C1bqVexy4iMCPVghAqAOWaFB6psU/exec";</script>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211f;--muted:#66736f;--line:#e2e8e6;--pri:#0f766e;--pri-d:#0b5d57;--pri-soft:#e3f3f1;--bad:#c8372d;--bad-soft:#fdeceb;--warn:#a76200;--warn-soft:#fff3dd;--ok:#12805c;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--pri)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{background:linear-gradient(135deg,var(--pri),#14917f);color:#fff;padding:18px 0 54px}
+header h1{margin:0;font-size:22px;line-height:1.2}
+header p{margin:6px 0 0;opacity:.9;font-size:14px}
+header .top{display:flex;align-items:flex-start;gap:12px}
+header .top .g{flex:1;min-width:0}
+.hbtn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:11px;padding:8px 11px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.toolbar{margin-top:-38px;position:sticky;top:0;z-index:5;padding:8px 0 4px;background:transparent}
+.toolbar.stuck{background:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.search{position:relative}
+.search input{width:100%;border:0;border-radius:13px;padding:13px 14px 13px 42px;background:#fff;box-shadow:0 2px 10px rgba(16,40,36,.10);outline:none}
+.search svg{position:absolute;left:13px;top:13px;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{border:1px solid #d5dedb;background:#fff;border-radius:20px;padding:6px 13px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted);cursor:pointer}
+.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:8px 0 120px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.p{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px rgba(16,40,36,.08);display:flex;flex-direction:column;cursor:pointer;position:relative}
+.p .img{aspect-ratio:1/1;background:#e7eeec;display:flex;align-items:center;justify-content:center;color:#a3b2ae;font-size:30px;font-weight:800;overflow:hidden}
+.p .img img{width:100%;height:100%;object-fit:cover;display:block}
+.p .b{padding:9px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
+.p .n{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.p .h{font-weight:800;font-size:15.5px;color:var(--pri-d)}
+.p .s{font-size:12px;color:var(--muted)}
+.p .s.low{color:var(--warn);font-weight:700}
+.p.habis .img{filter:grayscale(1);opacity:.55}
+.tag{position:absolute;top:8px;left:8px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px}
+.add{margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;font-size:14.5px}
+.btn.block{display:flex;width:100%}
+.btn.soft{background:var(--pri-soft);color:var(--pri-d)}
+.btn.ghost{background:#eef2f1;color:var(--ink)}
+.btn.wa{background:#1fa855}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5}
+.qty{display:flex;align-items:center;border:1px solid #d5dedb;border-radius:11px;overflow:hidden;height:36px;background:#fff}
+.qty button{width:36px;height:100%;border:0;background:#f0f5f4;font-size:19px;font-weight:700;color:var(--pri);cursor:pointer}
+.qty span{flex:1;min-width:34px;text-align:center;font-weight:800}
+.empty{padding:40px 14px;text-align:center;color:var(--muted)}
+.skel{background:linear-gradient(90deg,#e6ecea 25%,#f1f5f4 50%,#e6ecea 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.cartbar .btn{max-width:732px;margin:0 auto;display:flex;justify-content:space-between;padding:14px 18px;border-radius:15px;box-shadow:0 8px 22px rgba(15,118,110,.35)}
+
+.modal{position:fixed;inset:0;z-index:20;display:none}
+.modal.open{display:block}
+.modal .bg{position:absolute;inset:0;background:rgba(10,20,18,.5)}
+.modal .body{position:absolute;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;background:var(--bg);border-radius:18px 18px 0 0;max-height:94vh;display:flex;flex-direction:column;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.modal .hd{display:flex;align-items:center;padding:12px 10px 10px 16px;background:#fff;border-radius:18px 18px 0 0;border-bottom:1px solid var(--line)}
+.modal .hd b{flex:1;font-size:16px}
+.x{border:0;background:none;color:var(--muted);font-size:26px;line-height:1;padding:2px 8px;cursor:pointer}
+.modal .ct{overflow:auto;padding:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,40,36,.06)}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.big{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r);background:#e7eeec;display:block}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)} .sm{font-size:13px}
+label.f{display:block;margin-bottom:11px}
+label.f>span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.in{width:100%;border:1px solid #cfd9d6;border-radius:11px;padding:10px 12px;background:#fff;outline:none;min-height:44px}
+.in:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
+textarea.in{min-height:70px;resize:vertical}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid #cfd9d6;border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.opt.on{border-color:var(--pri);background:var(--pri-soft)}
+.opt input{accent-color:var(--pri);width:18px;height:18px}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci:last-child{border-bottom:0}
+.ci img,.ci .ph{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#e7eeec;flex:none}
+.tot{display:flex;justify-content:space-between;padding:3px 0}
+.tot.big2{font-size:19px;font-weight:800;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+.ok-ic{width:64px;height:64px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:flex;align-items:center;justify-content:center;margin:4px auto 10px}
+.ok-ic svg{width:34px;height:34px;stroke-width:3}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--pri-soft);color:var(--pri-d)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)} .badge.bad{background:var(--bad-soft);color:var(--bad)}
+.steps{display:flex;justify-content:space-between;margin:12px 0 4px;position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:11px;height:3px;background:var(--line)}
+.steps div{position:relative;text-align:center;flex:1;font-size:11.5px;color:var(--muted)}
+.steps i{display:block;width:24px;height:24px;border-radius:50%;background:#dfe6e4;margin:0 auto 4px;border:3px solid var(--bg)}
+.steps .on{color:var(--pri-d);font-weight:700}
+.steps .on i{background:var(--pri)}
+.pre{white-space:pre-wrap}
+.qris{width:100%;max-width:300px;display:block;margin:10px auto 0;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;background:#17211f;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;max-width:90vw;display:none;box-shadow:0 6px 18px rgba(0,0,0,.2);text-align:center}
+#toast.err{background:var(--bad)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 130px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="g"><h1 id="tNama">Memuat toko…</h1><p id="tDesk"></p></div>
+    <a class="hbtn" id="tWa" href="#" target="_blank" rel="noopener" style="display:none"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Chat</a>
+  </div>
+</div></header>
+<div class="toolbar" id="toolbar"><div class="wrap">
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Cari produk…" autocomplete="off" oninput="S.q=this.value;renderGrid()"></div>
+  <div class="chips" id="cats"></div>
+</div></div>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer class="wrap"><a href="#" onclick="event.preventDefault();formCek()">Cek status pesanan</a> · <a href="#" onclick="event.preventDefault();pesananSaya()">Pesanan saya</a><div id="tAlamat" style="margin-top:6px"></div></footer>
+<div class="cartbar" id="cartbar" style="display:none"><button class="btn" onclick="bukaKeranjang()"><span id="cbN"></span><b id="cbT"></b></button></div>
+
+<div class="modal" id="modal"><div class="bg" onclick="tutup()"></div>
+  <div class="body"><div class="hd"><b id="mT"></b><button class="x" onclick="tutup()" aria-label="Tutup">&times;</button></div><div class="ct" id="mB"></div></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const S = { toko: null, produk: [], q: '', kat: '', cart: {}, kirim: '' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const A = v => esc(JSON.stringify(v));
+const rp = n => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
+const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const tgl = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return (+d) + ' ' + BULAN[+m - 1] + ' ' + y; };
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('toko_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('toko_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function api(action, payload) {
+  return fetch(window.API_URL, {
+    method: 'POST', credentials: 'omit', redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, payload: payload || {} })
+  }).then(r => r.text(), () => { throw new Error('Koneksi gagal. Periksa internet Anda.'); }).then(t => {
+    let o; try { o = JSON.parse(t); } catch (e) { throw new Error('Server sedang sibuk, coba lagi sebentar.'); }
+    if (!o.ok) throw new Error(o.error || 'Terjadi kesalahan');
+    return o.data;
+  });
+}
+let toastT;
+function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', err ? 4500 : 2200); }
+function waNo(t) { let s = String(t || '').replace(/[^\d]/g, ''); if (s.startsWith('0')) s = '62' + s.slice(1); else if (s.startsWith('8')) s = '62' + s; return s; }
+const waLink = (text, no) => 'https://wa.me/' + (no || '') + '?text=' + encodeURIComponent(text);
+
+function img(url, alt, cls) {
+  if (!url) return '';
+  return `<img ${cls ? `class="${cls}"` : ''} src="${esc(url)}" alt="${esc(alt || '')}" loading="lazy" onerror="fotoFallback(this)">`;
+}
+function fotoFallback(el) {
+  const m = el.src.match(/googleusercontent\.com\/d\/([\w-]+)/);
+  if (m && !el.dataset.fb) { el.dataset.fb = 1; el.src = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000'; }
+  else el.style.visibility = 'hidden';
+}
+const inisial = n => esc(String(n || '?').trim().charAt(0).toUpperCase());
+
+/* ---------- modal ---------- */
+function buka(title, html) { $('#mT').textContent = title; $('#mB').innerHTML = html; $('#modal').classList.add('open'); $('#mB').scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function tutup() { $('#modal').classList.remove('open'); $('#mB').innerHTML = ''; document.body.style.overflow = ''; }
+
+/* ---------- katalog ---------- */
+function setKatalog(d) {
+  S.toko = d.toko; S.produk = d.produk || [];
+  const t = S.toko;
+  document.title = t.nama + ' · Belanja Online';
+  $('#tNama').textContent = t.nama || 'Toko Online';
+  $('#tDesk').textContent = t.deskripsi || 'Pesan online, bayar mudah, konfirmasi lewat WhatsApp.';
+  $('#tAlamat').textContent = t.alamat || '';
+  if (t.wa) { const w = $('#tWa'); w.style.display = ''; w.href = waLink(`Halo ${t.nama}, saya mau tanya…`, t.wa); }
+  if (!S.kirim && t.kirim && t.kirim[0]) S.kirim = t.kirim[0].nama;
+  // buang isi keranjang yang sudah tidak dijual
+  Object.keys(S.cart).forEach(k => { if (!S.produk.some(p => p.kode === k)) delete S.cart[k]; });
+  renderCats(); renderGrid(); renderCartbar();
+}
+function renderCats() {
+  const kat = [...new Set(S.produk.map(p => p.kategori).filter(Boolean))].sort();
+  $('#cats').innerHTML = kat.length ? [['', 'Semua']].concat(kat.map(k => [k, k])).map(([k, l]) =>
+    `<button class="${S.kat === k ? 'on' : ''}" onclick="S.kat=${A(k)};renderCats();renderGrid()">${esc(l)}</button>`).join('') : '';
+}
+function renderGrid() {
+  const g = $('#grid');
+  if (S.toko && !S.toko.aktif) {
+    g.innerHTML = `<div class="empty" style="grid-column:1/-1"><b style="font-size:17px;color:var(--ink)">Toko sedang tutup</b><br>Silakan hubungi kami lewat WhatsApp.</div>`; return;
+  }
+  const q = S.q.trim().toLowerCase();
+  const list = S.produk.filter(p => (!S.kat || p.kategori === S.kat) && (!q || (p.nama + ' ' + p.kategori + ' ' + p.deskripsi).toLowerCase().includes(q)));
+  if (!list.length) { g.innerHTML = `<div class="empty" style="grid-column:1/-1">${S.produk.length ? 'Produk tidak ditemukan' : 'Belum ada produk.'}</div>`; return; }
+  g.innerHTML = list.map(p => {
+    const n = S.cart[p.kode] || 0, habis = p.sisa <= 0;
+    return `<div class="p ${habis ? 'habis' : ''}" onclick="detail(${A(p.kode)})">
+      ${habis ? '<span class="tag">Habis</span>' : ''}
+      <div class="img">${p.foto ? img(p.foto, p.nama) : inisial(p.nama)}</div>
+      <div class="b"><div class="n">${esc(p.nama)}</div><div class="h">${rp(p.harga)}</div>
+        <div class="s ${!habis && p.sisa <= 5 ? 'low' : ''}">${habis ? 'Stok habis' : p.sisa <= 5 ? 'Sisa ' + p.sisa : 'per ' + esc(p.satuan || 'pcs')}</div>
+        <div class="add" onclick="event.stopPropagation()">${habis ? '' : n ? stepper(p.kode, n) : `<button class="btn soft sm block" onclick="tambah(${A(p.kode)},1)">+ Keranjang</button>`}</div>
+      </div></div>`;
+  }).join('');
+}
+const stepper = (k, n) => `<div class="qty"><button onclick="tambah(${A(k)},-1)">−</button><span>${n}</span><button onclick="tambah(${A(k)},1)">+</button></div>`;
+const produkBy = k => S.produk.find(p => p.kode === k);
+
+function tambah(k, d) {
+  const p = produkBy(k); if (!p) return;
+  const n = Math.max((S.cart[k] || 0) + d, 0);
+  if (n > p.sisa) { toast(`Stok ${p.nama} tinggal ${p.sisa}`, true); return; }
+  if (n) S.cart[k] = n; else delete S.cart[k];
+  LS.set('cart', S.cart);
+  renderGrid(); renderCartbar();
+  if ($('#modal').classList.contains('open')) {
+    if ($('#mB [data-detail]')) detail(k, true);
+    else if ($('#mB [data-cart]')) bukaKeranjang();
+  }
+}
+function cartInfo() {
+  let n = 0, sub = 0;
+  Object.keys(S.cart).forEach(k => { const p = produkBy(k); if (p) { n += S.cart[k]; sub += S.cart[k] * p.harga; } });
+  return { n, sub };
+}
+function renderCartbar() {
+  const c = cartInfo();
+  $('#cartbar').style.display = c.n ? '' : 'none';
+  $('#cbN').textContent = `🛒 ${c.n} barang · Lihat keranjang`;
+  $('#cbT').textContent = rp(c.sub);
+}
+
+function detail(k, keep) {
+  const p = produkBy(k); if (!p) return;
+  const n = S.cart[k] || 0, habis = p.sisa <= 0;
+  const share = location.origin + location.pathname + '?p=' + encodeURIComponent(k);
+  const html = `<div data-detail>
+    ${p.foto ? img(p.foto, p.nama, 'big') : `<div class="big" style="display:flex;align-items:center;justify-content:center;font-size:64px;color:#a3b2ae;font-weight:800">${inisial(p.nama)}</div>`}
+    <div class="card" style="margin-top:12px">
+      <div style="font-size:18px;font-weight:700">${esc(p.nama)}</div>
+      <div style="font-size:20px;font-weight:800;color:var(--pri-d);margin:4px 0">${rp(p.harga)} <span class="sm muted" style="font-weight:500">/ ${esc(p.satuan || 'pcs')}</span></div>
+      <div class="sm ${habis ? '' : p.sisa <= 5 ? '' : 'muted'}" style="${!habis && p.sisa <= 5 ? 'color:var(--warn);font-weight:700' : ''}">${habis ? 'Stok habis' : p.sisa <= 5 ? 'Sisa ' + p.sisa + ' lagi' : 'Stok tersedia'}</div>
+      ${p.deskripsi ? `<div class="pre" style="margin-top:10px">${esc(p.deskripsi)}</div>` : ''}
+    </div>
+    ${habis ? (S.toko.wa ? `<a class="btn wa block" target="_blank" rel="noopener" href="${esc(waLink(`Halo, apakah ${p.nama} akan tersedia lagi?`, S.toko.wa))}">Tanya ketersediaan via WhatsApp</a>` : '') :
+      n ? `<div class="row"><div style="width:150px">${stepper(k, n)}</div><button class="btn block grow" onclick="bukaKeranjang()">Lihat keranjang</button></div>`
+        : `<button class="btn block" onclick="tambah(${A(k)},1)">+ Tambah ke keranjang</button>`}
+    <button class="btn ghost block" style="margin-top:8px" onclick="bagikan(${A(p.nama)},${A(share)})">Bagikan produk ini</button>
+  </div>`;
+  if (keep) $('#mB').innerHTML = html; else buka(p.nama, html);
+}
+function bagikan(nama, url) {
+  const text = `${nama} di ${S.toko.nama}: ${url}`;
+  if (navigator.share) navigator.share({ title: nama, text: nama, url }).catch(() => {});
+  else window.open(waLink(text), '_blank');
+}
+
+/* ---------- keranjang & checkout ---------- */
+function opsiKirim() { return (S.toko && S.toko.kirim) || []; }
+function kirimSel() { return opsiKirim().find(o => o.nama === S.kirim) || opsiKirim()[0]; }
+function bukaKeranjang() {
+  const keys = Object.keys(S.cart).filter(produkBy);
+  if (!keys.length) { tutup(); return; }
+  const prof = LS.get('profil', {});
+  const draft = S.draft || {};
+  const v = k => esc(draft[k] ?? prof[k] ?? '');
+  const html = `<div data-cart>
+    <div class="card">${keys.map(k => { const p = produkBy(k); return `
+      <div class="ci">${p.foto ? img(p.foto, p.nama) : '<div class="ph"></div>'}
+        <div class="grow"><div style="font-weight:600">${esc(p.nama)}</div><div class="sm muted">${rp(p.harga)} × ${S.cart[k]} = <b style="color:var(--ink)">${rp(p.harga * S.cart[k])}</b></div></div>
+        <div style="width:112px">${stepper(k, S.cart[k])}</div></div>`; }).join('')}
+    </div>
+    <div class="card"><h3>Data pemesan</h3>
+      <label class="f"><span>Nama *</span><input class="in" id="fNama" value="${v('nama')}" autocomplete="name" oninput="simpanDraft()"></label>
+      <label class="f"><span>No. WhatsApp *</span><input class="in" id="fTelp" value="${v('telp')}" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" oninput="simpanDraft()"></label>
+      <div class="hp"><label>Website<input id="fWeb" tabindex="-1" autocomplete="off"></label></div>
+    </div>
+    <div class="card"><h3>Pengiriman</h3>
+      ${opsiKirim().map(o => `<label class="opt ${o.nama === kirimSel().nama ? 'on' : ''}"><input type="radio" name="kirim" ${o.nama === kirimSel().nama ? 'checked' : ''} onchange="simpanDraft();S.kirim=${A(o.nama)};bukaKeranjang()">
+        <span class="grow">${esc(o.nama)}</span><b class="sm">${o.ongkir < 0 ? 'dikonfirmasi' : o.ongkir ? rp(o.ongkir) : 'Gratis'}</b></label>`).join('')}
+      ${kirimSel() && !kirimSel().ambil ? `<label class="f" style="margin-top:6px"><span>Alamat lengkap *</span><textarea class="in" id="fAlamat" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, patokan" oninput="simpanDraft()">${v('alamat')}</textarea></label>` : ''}
+      <label class="f" style="margin-top:6px"><span>Catatan (opsional)</span><input class="in" id="fCat" value="${esc(draft.catatan || '')}" placeholder="mis. warna, jam kirim" oninput="simpanDraft()"></label>
+    </div>
+    <div class="card" id="ringkas"></div>
+    <button class="btn block" id="btnPesan" style="padding:15px" onclick="pesan()">Pesan sekarang</button>
+    <div class="sm muted" style="text-align:center;margin-top:8px">Setelah memesan, Anda akan mendapat info pembayaran & tombol konfirmasi WhatsApp.</div>
+  </div>`;
+  if ($('#mB [data-cart]')) { $('#mB').innerHTML = html; } else buka('Keranjang', html);
+  ringkas();
+}
+function simpanDraft() {
+  S.draft = { nama: $('#fNama')?.value, telp: $('#fTelp')?.value, alamat: $('#fAlamat') ? $('#fAlamat').value : (S.draft || {}).alamat, catatan: $('#fCat')?.value };
+}
+function ringkas() {
+  const c = cartInfo(), k = kirimSel(), ong = k ? k.ongkir : 0;
+  $('#ringkas').innerHTML = `<div class="tot"><span>Subtotal (${c.n} barang)</span><b>${rp(c.sub)}</b></div>
+    <div class="tot"><span>Ongkir</span><b>${ong < 0 ? 'dikonfirmasi penjual' : ong ? rp(ong) : 'Gratis'}</b></div>
+    <div class="tot big2"><span>Total</span><span>${rp(c.sub + Math.max(ong, 0))}${ong < 0 ? ' + ongkir' : ''}</span></div>`;
+}
+let mengirim = false;
+async function pesan() {
+  if (mengirim) return;
+  simpanDraft();
+  const d = S.draft || {}, k = kirimSel();
+  if (!String(d.nama || '').trim()) { toast('Isi nama Anda', true); $('#fNama').focus(); return; }
+  if (!/^62\d{8,13}$/.test(waNo(d.telp))) { toast('Nomor WhatsApp belum benar', true); $('#fTelp').focus(); return; }
+  if (k && !k.ambil && String(d.alamat || '').trim().length < 10) { toast('Isi alamat lengkap', true); $('#fAlamat').focus(); return; }
+  const items = Object.keys(S.cart).map(kd => ({ Kode: kd, Qty: S.cart[kd] }));
+  mengirim = true; const b = $('#btnPesan'); b.disabled = true; b.textContent = 'Mengirim pesanan…';
+  try {
+    const o = await api('tokoPesan', { Nama: d.nama, Telp: d.telp, Alamat: k && !k.ambil ? d.alamat : '', Kirim: k ? k.nama : '', Catatan: d.catatan, Items: items, web: $('#fWeb').value });
+    LS.set('profil', { nama: d.nama, telp: d.telp, alamat: d.alamat || (LS.get('profil', {}).alamat || '') });
+    const hist = LS.get('pesanan', []).filter(x => x.no !== o.no); hist.unshift({ no: o.no, tanggal: o.tanggal, total: o.total }); LS.set('pesanan', hist.slice(0, 20));
+    S.cart = {}; LS.set('cart', {}); S.draft = { catatan: '' };
+    renderGrid(); renderCartbar();
+    sukses(o, d.telp, k && !k.ambil ? d.alamat : '');
+    muat(true);
+  } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Pesan sekarang'; }
+  finally { mengirim = false; }
+}
+function pesanText(o, alamat) {
+  const L = [`Halo ${S.toko.nama}, saya sudah memesan lewat toko online:`, '', `No. pesanan: *${o.no}*`, `Nama: ${o.nama}`];
+  o.items.forEach(i => L.push(`- ${i.qty} x ${i.nama} = ${rp(i.subtotal)}`));
+  L.push(`Pengiriman: ${o.kirim}` + (alamat ? `
+Alamat: ${alamat}` : ''), `Ongkir: ${o.ongkir < 0 ? 'mohon dikonfirmasi' : rp(o.ongkir)}`, `*Total: ${rp(o.total)}${o.ongkir < 0 ? ' + ongkir' : ''}*`, '', 'Mohon diproses, terima kasih 🙏');
+  return L.join('\n');
+}
+function sukses(o, telp, alamat) {
+  const t = S.toko;
+  buka('Pesanan terkirim', `
+    <div class="card" style="text-align:center">
+      <div class="ok-ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div style="font-size:18px;font-weight:800">Terima kasih, ${esc(o.nama)}!</div>
+      <div class="muted sm">No. pesanan</div><div style="font-size:20px;font-weight:800;letter-spacing:.5px">${esc(o.no)}</div>
+      <div style="margin-top:6px"><span class="badge warn">Menunggu pembayaran</span></div>
+    </div>
+    <div class="card"><h3>Ringkasan</h3>
+      ${o.items.map(i => `<div class="tot"><span>${i.qty} × ${esc(i.nama)}</span><span>${rp(i.subtotal)}</span></div>`).join('')}
+      <div class="tot"><span>Ongkir (${esc(o.kirim)})</span><span>${o.ongkir < 0 ? 'dikonfirmasi penjual' : o.ongkir ? rp(o.ongkir) : 'Gratis'}</span></div>
+      <div class="tot big2"><span>Total bayar</span><span>${rp(o.total)}${o.ongkir < 0 ? ' + ongkir' : ''}</span></div>
+      ${o.ongkir < 0 ? '<div class="sm muted" style="margin-top:6px">Penjual akan mengabari total ongkir lewat WhatsApp sebelum Anda membayar.</div>' : ''}
+    </div>
+    ${t.infoBayar || t.qris ? `<div class="card"><h3>Cara pembayaran</h3>${t.infoBayar ? `<div class="pre">${esc(t.infoBayar)}</div>` : ''}${t.qris ? img(t.qris, 'QRIS', 'qris') : ''}</div>` : ''}
+    ${t.wa ? `<a class="btn wa block" style="padding:15px" target="_blank" rel="noopener" href="${esc(waLink(pesanText(o, alamat), t.wa))}">Konfirmasi pesanan via WhatsApp</a>
+      <div class="sm muted" style="text-align:center;margin:6px 0 10px">Kirim juga bukti pembayaran di chat tersebut.</div>` : ''}
+    <button class="btn ghost block" onclick="cekStatus(${A(o.no)},${A(telp)})">Lihat status pesanan</button>
+    <button class="btn soft block" style="margin-top:8px" onclick="tutup()">Belanja lagi</button>`);
+}
+
+/* ---------- cek status ---------- */
+const LANGKAH = ['Baru', 'Diproses', 'Dikirim', 'Selesai'];
+const LABEL = { Baru: 'Menunggu pembayaran', Diproses: 'Diproses', Dikirim: 'Dikirim', Selesai: 'Selesai', Batal: 'Dibatalkan' };
+function formCek(no) {
+  const prof = LS.get('profil', {});
+  buka('Cek status pesanan', `<div class="card">
+    <label class="f"><span>No. pesanan</span><input class="in" id="cNo" value="${esc(no || '')}" placeholder="mis. W-261203-001" autocapitalize="characters"></label>
+    <label class="f"><span>No. WhatsApp yang dipakai memesan</span><input class="in" id="cTelp" inputmode="tel" value="${esc(prof.telp || '')}"></label>
+    <button class="btn block" onclick="cekStatus($('#cNo').value,$('#cTelp').value)">Cek status</button></div>`);
+}
+async function cekStatus(no, telp) {
+  if (!no || !telp) { toast('Isi no. pesanan dan no. WhatsApp', true); return; }
+  $('#mB').innerHTML = `<div class="empty">Memuat…</div>`;
+  try {
+    const o = await api('tokoStatus', { No: no, Telp: telp });
+    const idx = LANGKAH.indexOf(o.status);
+    buka('Pesanan ' + o.no, `<div class="card">
+      <div class="row"><div class="grow"><b>${esc(o.nama)}</b><div class="sm muted">${tgl(o.tanggal)} · ${esc(o.kirim)}</div></div>
+        <span class="badge ${o.status === 'Batal' ? 'bad' : o.status === 'Baru' ? 'warn' : ''}">${LABEL[o.status] || esc(o.status)}</span></div>
+      ${o.status !== 'Batal' ? `<div class="steps">${LANGKAH.map((s, i) => `<div class="${i <= idx ? 'on' : ''}"><i></i>${s === 'Baru' ? 'Dipesan' : s}</div>`).join('')}</div>` : ''}
+      ${o.resi ? `<div style="margin-top:10px">No. resi: <b>${esc(o.resi)}</b></div>` : ''}
+    </div>
+    <div class="card">${o.items.map(i => `<div class="tot"><span>${i.qty} × ${esc(i.nama)}</span><span>${rp(i.subtotal)}</span></div>`).join('')}
+      <div class="tot"><span>Ongkir</span><span>${o.ongkir < 0 ? 'dikonfirmasi penjual' : o.ongkir ? rp(o.ongkir) : 'Gratis'}</span></div>
+      <div class="tot big2"><span>Total</span><span>${rp(o.total)}</span></div></div>
+    ${S.toko && S.toko.wa ? `<a class="btn wa block" target="_blank" rel="noopener" href="${esc(waLink(`Halo ${S.toko.nama}, saya mau tanya pesanan ${o.no}`, S.toko.wa))}">Tanya penjual via WhatsApp</a>` : ''}`);
+  } catch (e) { toast(e.message, true); formCek(no); }
+}
+function pesananSaya() {
+  const h = LS.get('pesanan', []), prof = LS.get('profil', {});
+  buka('Pesanan saya', h.length ? `<div class="card">${h.map(x => `<div class="ci" style="cursor:pointer" onclick="cekStatus(${A(x.no)},${A(prof.telp || '')})">
+    <div class="grow"><b>${esc(x.no)}</b><div class="sm muted">${tgl(x.tanggal)}</div></div><b>${rp(x.total)}</b> ›</div>`).join('')}</div>
+    <div class="sm muted" style="text-align:center">Riwayat ini tersimpan di HP ini saja.</div>`
+    : `<div class="empty">Belum ada pesanan dari HP ini.</div><button class="btn ghost block" onclick="formCek()">Cek pesanan dengan nomor</button>`);
+}
+
+/* ---------- mulai ---------- */
+function skeleton() {
+  $('#grid').innerHTML = Array.from({ length: 6 }, () => `<div class="p"><div class="img skel"></div><div class="b"><div class="skel" style="height:14px;border-radius:6px;margin:4px 0"></div><div class="skel" style="height:14px;width:60%;border-radius:6px"></div></div></div>`).join('');
+}
+async function muat(diam) {
+  try {
+    const d = await api('tokoKatalog');
+    LS.set('katalog', d); setKatalog(d);
+  } catch (e) {
+    if (!diam && !S.toko) $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1">Gagal memuat toko.<br><small>${esc(e.message)}</small><br><br><button class="btn" onclick="skeleton();muat()">Coba lagi</button></div>`;
+  }
+}
+(function start() {
+  S.cart = LS.get('cart', {});
+  const cache = LS.get('katalog', null);
+  if (cache) setKatalog(cache); else skeleton();
+  const prm = new URLSearchParams(location.search);
+  muat().then(() => {
+    if (prm.get('p') && produkBy(prm.get('p'))) detail(prm.get('p'));
+    if (prm.get('cek')) formCek(prm.get('cek'));
+  });
+  const tb = $('#toolbar');
+  addEventListener('scroll', () => tb.classList.toggle('stuck', tb.getBoundingClientRect().top <= 0 && scrollY > 60), { passive: true });
+})();
+</script>
+</body>
+</html>
